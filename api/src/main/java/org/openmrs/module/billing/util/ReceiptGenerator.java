@@ -70,9 +70,13 @@ public class ReceiptGenerator {
 	private static final Logger LOG = LoggerFactory.getLogger(ReceiptGenerator.class);
 	
 	private static final String GP_BILL_LOGO_PATH = "billing.receipt.logoPath";
+	
 	private static final String GP_BILL_RECEIPT_PAGE_SIZE = "billing.receipt.pageSize";
+	
 	private static final String GP_RECEIPT_FACILITY_NAME = "billing.receipt.facilityName";
+	
 	private static final String GP_RECEIPT_FACILITY_TAGLINE = "billing.receipt.facilityTagline";
+	
 	private static final String GP_RECEIPT_FACILITY_CONTACT = "billing.receipt.facilityContact";
 	
 	//TODO: Try to clean this up more
@@ -432,7 +436,7 @@ public class ReceiptGenerator {
 				return PageSize.A5;
 		}
 	}
-
+	
 	private static void setInnerCellBorder(Table table, Border border) {
 		for (IElement child : table.getChildren()) {
 			if (child instanceof Cell) {
