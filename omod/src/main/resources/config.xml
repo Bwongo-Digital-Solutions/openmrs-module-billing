@@ -197,8 +197,9 @@
 	<globalProperty>
 		<property>${project.parent.artifactId}.currencySymbol</property>
 		<description>
-			Currency symbol for billing receipts (e.g., "USD", "KES", or custom text). Falls back to locale default if not set.
+			Currency symbol for billing receipts (e.g., "UGX", "USD", "KES", or custom text). Falls back to locale default if not set.
 		</description>
+		<defaultValue>UGX</defaultValue>
 	</globalProperty>
 
 	<globalProperty>
