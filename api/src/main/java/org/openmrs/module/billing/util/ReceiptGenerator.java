@@ -138,6 +138,10 @@ public class ReceiptGenerator {
 		}
 		
 		if (logoUrl == null) {
+			// Use the bundled Eron brand mark unless an instance-specific logoPath is configured.
+			logoUrl = OpenmrsClassLoader.getInstance().getResource("img/eron-logo.png");
+		}
+		if (logoUrl == null) {
 			logoUrl = OpenmrsClassLoader.getInstance().getResource("img/openmrs-logo.png");
 		}
 		
