@@ -159,15 +159,18 @@ public class ReceiptGenerator {
 		if (StringUtils.isBlank(facilityTagline)) {
 			facilityTagline = "ClinicHIS";
 		}
-		String facilityContact = ConfigUtil.getGlobalProperty(GP_RECEIPT_FACILITY_CONTACT);
 		Paragraph facilityHeading = new Paragraph().setTextAlignment(TextAlignment.CENTER);
 		facilityHeading.add(new Text(facilityName).setFont(helveticaBold).setFontSize(14));
 		if (StringUtils.isNotBlank(facilityTagline)) {
 			facilityHeading.add(new Text("\n" + facilityTagline).setFont(helvetica).setFontSize(9));
 		}
-		if (StringUtils.isNotBlank(facilityContact)) {
-			facilityHeading.add(new Text("\n" + facilityContact.trim()).setFont(helvetica).setFontSize(8));
+		String facilityContact = ConfigUtil.getGlobalProperty(GP_RECEIPT_FACILITY_CONTACT);
+		if (StringUtils.isBlank(facilityContact)) {
+			facilityContact = "Tel: 0775-874-454 | Email: tmkmart@gmail.com";
 		}
+		Paragraph poweredByFooter = new Paragraph().setTextAlignment(TextAlignment.CENTER);
+		poweredByFooter.add(new Text("Powered By: ClinicHIS").setFont(helveticaBold).setFontSize(8));
+		poweredByFooter.add(new Text("\n" + facilityContact.trim()).setFont(helvetica).setFontSize(7));
 		Paragraph divider = new Paragraph("------------------------------------------------------------------");
 		Text billDateLabel = new Text(Utils.getSimpleDateFormat("dd-MMM-yyyy HH:mm:ss").format(bill.getDateCreated()));
 		
@@ -402,6 +405,7 @@ public class ReceiptGenerator {
 			String cashierName = bill.getCashier() != null ? bill.getCashier().getName() : "(unknown)";
 			doc.add(new Paragraph("You were served by " + cashierName).setFont(footerSectionFont).setFontSize(8)
 			        .setTextAlignment(TextAlignment.CENTER));
+			doc.add(poweredByFooter);
 		}
 		catch (Exception e) {
 			LOG.error("Exception caught while writing PDF to stream for bill {}", bill.getUuid(), e);
