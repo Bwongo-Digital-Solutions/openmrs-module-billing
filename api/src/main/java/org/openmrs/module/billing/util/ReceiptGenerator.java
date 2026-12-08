@@ -159,10 +159,10 @@ public class ReceiptGenerator {
 		Paragraph facilityHeading = new Paragraph().setTextAlignment(TextAlignment.CENTER);
 		facilityHeading.add(new Text(facilityName).setFont(helveticaBold).setFontSize(14));
 		if (StringUtils.isNotBlank(facilityTagline)) {
-			facilityHeading.add(new Text("\\n" + facilityTagline).setFont(helvetica).setFontSize(9));
+			facilityHeading.add(new Text("\n" + facilityTagline).setFont(helvetica).setFontSize(9));
 		}
 		if (StringUtils.isNotBlank(facilityContact)) {
-			facilityHeading.add(new Text("\\n" + facilityContact.trim()).setFont(helvetica).setFontSize(8));
+			facilityHeading.add(new Text("\n" + facilityContact.trim()).setFont(helvetica).setFontSize(8));
 		}
 		Paragraph divider = new Paragraph("------------------------------------------------------------------");
 		Text billDateLabel = new Text(Utils.getSimpleDateFormat("dd-MMM-yyyy HH:mm:ss").format(bill.getDateCreated()));
