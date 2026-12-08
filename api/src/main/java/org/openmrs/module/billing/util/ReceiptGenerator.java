@@ -70,6 +70,7 @@ public class ReceiptGenerator {
 	private static final Logger LOG = LoggerFactory.getLogger(ReceiptGenerator.class);
 	
 	private static final String GP_BILL_LOGO_PATH = "billing.receipt.logoPath";
+	private static final String GP_BILL_RECEIPT_PAGE_SIZE = "billing.receipt.pageSize";
 	
 	//TODO: Try to clean this up more
 	public static byte[] createBillReceipt(Bill bill) {
@@ -93,15 +94,8 @@ public class ReceiptGenerator {
 			dob = dateFormatter.format(birthDate);
 		}
 		
-		/**
-		 * https://kb.itextpdf.com/home/it7kb/faq/how-to-set-the-page-size-to-envelope-size-with-landscape-orientation
-		 * page size: 3.5inch length, 1.1 inch height 1mm = 0.0394 inch length = 450mm = 17.7165 inch =
-		 * 127.5588 points height = 300mm = 11.811 inch = 85.0392 points The measurement system in PDF
-		 * doesn't use inches, but user units. By default, 1 user unit = 1 point, and 1 inch = 72 points.
-		 * Thermal printer: 4 x 10 inches paper 4 inches = 4 x 72 = 288 5 inches = 10 x 72 = 720
-		 */
 		int FONT_SIZE_12 = 12;
-		Rectangle thermalPrinterPageSize = new Rectangle(288, 720);
+		PageSize receiptPageSize = getReceiptPageSize();
 		
 		PdfFont timesRoman;
 		PdfFont courierBold;
@@ -147,7 +141,8 @@ public class ReceiptGenerator {
 		Image logoImage = null;
 		if (logoUrl != null) {
 			logoImage = new Image(ImageDataFactory.create(logoUrl));
-			logoImage.scaleToFit(80, 80);
+			// Preserve the source aspect ratio while allowing a larger mark on A5/A4 receipts.
+			logoImage.scaleToFit(Math.min(180f, receiptPageSize.getWidth() * 0.35f), 90f);
 		}
 		Paragraph divider = new Paragraph("------------------------------------------------------------------");
 		Text billDateLabel = new Text(Utils.getSimpleDateFormat("dd-MMM-yyyy HH:mm:ss").format(bill.getDateCreated()));
@@ -359,7 +354,7 @@ public class ReceiptGenerator {
 		
 		ByteArrayOutputStream bos = new ByteArrayOutputStream();
 		try (PdfDocument pdfDoc = new PdfDocument(new PdfWriter(bos));
-		        Document doc = new Document(pdfDoc, new PageSize(thermalPrinterPageSize))) {
+		        Document doc = new Document(pdfDoc, receiptPageSize)) {
 			doc.setMargins(6, 12, 2, 12);
 			if (logoSection != null) {
 				doc.add(logoSection);
@@ -391,6 +386,24 @@ public class ReceiptGenerator {
 		return bos.toByteArray();
 	}
 	
+	private static PageSize getReceiptPageSize() {
+		String configuredSize = ConfigUtil.getGlobalProperty(GP_BILL_RECEIPT_PAGE_SIZE);
+		String pageSize = StringUtils.isBlank(configuredSize) ? "A5" : configuredSize.trim().toUpperCase();
+		switch (pageSize) {
+			case "A4":
+				return PageSize.A4;
+			case "A5":
+				return PageSize.A5;
+			case "THERMAL_80MM":
+				return new PageSize(new Rectangle(226.77f, 720f));
+			case "THERMAL_4IN":
+				return new PageSize(new Rectangle(288f, 720f));
+			default:
+				LOG.warn("Unknown billing.receipt.pageSize '{}'; falling back to A5", configuredSize);
+				return PageSize.A5;
+		}
+	}
+
 	private static void setInnerCellBorder(Table table, Border border) {
 		for (IElement child : table.getChildren()) {
 			if (child instanceof Cell) {
