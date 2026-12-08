@@ -181,6 +181,20 @@
 		<defaultValue>A5</defaultValue>
 	</globalProperty>
 	<globalProperty>
+		<property>${project.parent.artifactId}.receipt.facilityName</property>
+		<description>Facility name printed at the top of billing receipts.</description>
+		<defaultValue>Eron Medical Services</defaultValue>
+	</globalProperty>
+	<globalProperty>
+		<property>${project.parent.artifactId}.receipt.facilityTagline</property>
+		<description>Facility or product subtitle printed below the facility name.</description>
+		<defaultValue>ClinicHIS</defaultValue>
+	</globalProperty>
+	<globalProperty>
+		<property>${project.parent.artifactId}.receipt.facilityContact</property>
+		<description>Optional phone, email, and address line printed below the facility name.</description>
+	</globalProperty>
+	<globalProperty>
 		<property>${project.parent.artifactId}.currencySymbol</property>
 		<description>
 			Currency symbol for billing receipts (e.g., "USD", "KES", or custom text). Falls back to locale default if not set.
