@@ -71,6 +71,9 @@ public class ReceiptGenerator {
 	
 	private static final String GP_BILL_LOGO_PATH = "billing.receipt.logoPath";
 	private static final String GP_BILL_RECEIPT_PAGE_SIZE = "billing.receipt.pageSize";
+	private static final String GP_RECEIPT_FACILITY_NAME = "billing.receipt.facilityName";
+	private static final String GP_RECEIPT_FACILITY_TAGLINE = "billing.receipt.facilityTagline";
+	private static final String GP_RECEIPT_FACILITY_CONTACT = "billing.receipt.facilityContact";
 	
 	//TODO: Try to clean this up more
 	public static byte[] createBillReceipt(Bill bill) {
@@ -143,6 +146,23 @@ public class ReceiptGenerator {
 			logoImage = new Image(ImageDataFactory.create(logoUrl));
 			// Preserve the source aspect ratio while allowing a larger mark on A5/A4 receipts.
 			logoImage.scaleToFit(Math.min(180f, receiptPageSize.getWidth() * 0.35f), 90f);
+		}
+		String facilityName = ConfigUtil.getGlobalProperty(GP_RECEIPT_FACILITY_NAME);
+		if (StringUtils.isBlank(facilityName)) {
+			facilityName = "Eron Medical Services";
+		}
+		String facilityTagline = ConfigUtil.getGlobalProperty(GP_RECEIPT_FACILITY_TAGLINE);
+		if (StringUtils.isBlank(facilityTagline)) {
+			facilityTagline = "ClinicHIS";
+		}
+		String facilityContact = ConfigUtil.getGlobalProperty(GP_RECEIPT_FACILITY_CONTACT);
+		Paragraph facilityHeading = new Paragraph().setTextAlignment(TextAlignment.CENTER);
+		facilityHeading.add(new Text(facilityName).setFont(helveticaBold).setFontSize(14));
+		if (StringUtils.isNotBlank(facilityTagline)) {
+			facilityHeading.add(new Text("\\n" + facilityTagline).setFont(helvetica).setFontSize(9));
+		}
+		if (StringUtils.isNotBlank(facilityContact)) {
+			facilityHeading.add(new Text("\\n" + facilityContact.trim()).setFont(helvetica).setFontSize(8));
 		}
 		Paragraph divider = new Paragraph("------------------------------------------------------------------");
 		Text billDateLabel = new Text(Utils.getSimpleDateFormat("dd-MMM-yyyy HH:mm:ss").format(bill.getDateCreated()));
@@ -359,6 +379,7 @@ public class ReceiptGenerator {
 			if (logoSection != null) {
 				doc.add(logoSection);
 			}
+			doc.add(facilityHeading);
 			//doc.add(addressSection);
 			doc.add(receiptHeader);
 			doc.add(divider);
