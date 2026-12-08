@@ -192,7 +192,8 @@
 	</globalProperty>
 	<globalProperty>
 		<property>${project.parent.artifactId}.receipt.facilityContact</property>
-		<description>Optional phone, email, and address line printed below the facility name.</description>
+		<description>Phone and email printed in the ClinicHIS Powered By footer.</description>
+		<defaultValue>Tel: 0775-874-454 | Email: tmkmart@gmail.com</defaultValue>
 	</globalProperty>
 	<globalProperty>
 		<property>${project.parent.artifactId}.currencySymbol</property>
